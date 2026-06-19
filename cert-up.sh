@@ -151,11 +151,15 @@ revertCrt () {
 
 copyCrt2Plex () {
   echo 'export certificate to plex docker volume'
-  openssl pkcs12 -passout pass:${EXPORT_PKCS12_SECRET} -export -out ${DOMAIN}.p12 -inkey ${CRT_PATH}/privkey.pem -in ${CRT_PATH}/cert.pem
+  # fullchain.pem = 叶子证书 + 中间 CA，确保浏览器能验证完整信任链
+  openssl pkcs12 -passout pass:${EXPORT_PKCS12_SECRET} -export \
+    -out ${DOMAIN}.p12 \
+    -inkey ${CRT_PATH}/privkey.pem \
+    -in ${CRT_PATH}/fullchain.pem
   cp -f ${DOMAIN}.p12 ${PLEX_CERTIFICATE_DIR}
   rm -f ${DOMAIN}.p12
   docker restart plex
-}
+  }
 
 updateCrt () {
   echo '------ begin updateCrt ------'
