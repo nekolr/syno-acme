@@ -1,0 +1,12 @@
+# Runtime directories (contain private keys, backups, and temporary files)
+acme.sh/
+backup/
+temp/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Local editor / agent directories
+.claude/

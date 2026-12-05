@@ -30,11 +30,22 @@ export LINODE_API_KEY="xxxxxxxx"
 # 证书提供商，目前支持 letsencrypt 和 zerossl
 export CERT_SERVER=letsencrypt
 
+# 证书私钥类型与长度：ec-384（推荐）、ec-256、2048、3072、4096
+# 以 ec- 开头表示 ECC，其余为 RSA。不写则脚本默认 ec-384
+export KEY_LENGTH=ec-384
+
 # ZeroSSL 注册邮箱账户
 export ACCOUNT_EMAIL="myemail@example.com"
 
 # 导出 pkcs12 证书的私钥密码
 export EXPORT_PKCS12_SECRET="xxxxxxxxxx"
 
-# plex 的证书目录
+# plex 的证书目录（未启用 Plex 时留空或保持占位符将自动跳过）
 export PLEX_CERTIFICATE_DIR="xxxxxxxxxx"
+
+# 可选：升级 acme.sh 时使用的 HTTP/HTTPS 代理，留空表示直连
+# 兼容历史部署：若旧 config 中未定义此变量，脚本默认使用 127.0.0.1:10809
+export HTTP_PROXY_URL="127.0.0.1:10809"
+
+# 可选：保留最近多少份月度备份（默认 12）
+export BACKUP_KEEP_COUNT=12

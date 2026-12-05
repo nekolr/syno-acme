@@ -1,0 +1,4 @@
+# 这些文件在群晖上由 bash / python 直接执行或 source，必须是 LF
+*.sh   text eol=lf
+*.py   text eol=lf
+config text eol=lf
